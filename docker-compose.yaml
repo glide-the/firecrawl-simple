@@ -37,18 +37,18 @@ services:
     networks:
       - backend
 
-  # api:
-  #   platform: linux/amd64
-  #   image: trieve/firecrawl
-  #   <<: *common-service
-  #   depends_on:
-  #     - redis
-  #     - puppeteer-service
-  #   ports:
-  #     - "3002:3002"
-  #   volumes:
-  #     - ./apps/api:/app
-  #   command: ["sh", "-c", "pnpm install --frozen-lockfile && pnpm run build && pnpm run start:production"]
+  api:
+    platform: linux/amd64
+    image: trieve/firecrawl
+    <<: *common-service
+    depends_on:
+      - redis
+      - puppeteer-service
+    ports:
+      - "3002:3002"
+    volumes:
+      - ./apps/api:/app
+    command: ["sh", "-c", "pnpm install --frozen-lockfile && pnpm run build && pnpm run start:production"]
 
   # worker:
   #   <<: *common-service
